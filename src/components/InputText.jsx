@@ -7,14 +7,46 @@ function InputText(){
 
     function evenhandle(e){
         e.preventDefault()
+        const trimmed = values.trim();
         const nextValues = [...submittedValue, values]
-        setSubmittedValue(nextValues)
-        console.log(nextValues)
+        
+        if(trimmed.trim().length > 0){
+            setSubmittedValue(nextValues)
+            console.log(nextValues)
+        }else{
+            console.log("input kosong")
+        }
     }
 
     function deleteItem(index){
         const nextValues = submittedValue.filter((item, i) => i !== index)
         setSubmittedValue(nextValues)
+    }
+
+    function inputan(){
+        
+        return(
+            <>
+                <div className="output">
+                    <ul>
+                        {
+                            submittedValue.length === 0 ? (
+                                <p>Belum ada barang belanjaan</p>
+                            ) : (
+                                submittedValue.map((value,key) =>(
+                                    <div key={key} className="list">
+                                        <p>{value}</p>
+                                        <button onClick={() => deleteItem(key)}>Delete</button>
+                                    </div>
+                                ))
+                            )
+                        }
+                    </ul>
+
+                </div>
+
+            </>
+        )
     }
 
     return(
@@ -25,21 +57,9 @@ function InputText(){
                     <input type="text" placeholder="type..." onChange={(e) => setValues(e.target.value)}></input>
                     <button type="submit">submit</button>
                 </form>
-                <div className="output">
-                    <ul>
-                        {
-                            submittedValue.map((value,key) =>(
-                                <div key={key} className="list">
-                                    <p>{value}</p>
-                                    <button onClick={() => deleteItem(key)}>Delete</button>
-                                </div>
-                            ))
-                        }
-                    </ul>
-
-                </div>
-            
+                {inputan()}
             </div>
+
         </>
     )
 }
