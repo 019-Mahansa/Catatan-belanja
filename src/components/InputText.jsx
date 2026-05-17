@@ -1,9 +1,27 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import './css/InputText.css'
 
 function InputText(){
     const [values, setValues] = useState("")
     const [submittedValue, setSubmittedValue] = useState([])
+    const [isLoaded, setLoaded] = useState(false)
+
+    useEffect(() => {
+        const penyimpanan = localStorage.getItem('submittedValue')
+            if(penyimpanan){
+                setSubmittedValue(JSON.parse(penyimpanan));
+                console.log(penyimpanan)
+            }
+            setLoaded(true)
+    }, [])
+
+    useEffect(() =>{
+        if(isLoaded){
+            localStorage.setItem('submittedValue',JSON.stringify(submittedValue));
+            
+        }
+    },[submittedValue, isLoaded])
+
 
     function evenhandle(e){
         e.preventDefault()
@@ -29,17 +47,14 @@ function InputText(){
             <>
                 <div className="output">
                     <ul>
-                        {
-                            submittedValue.length === 0 ? (
-                                <p>Belum ada barang belanjaan</p>
-                            ) : (
+                        { 
                                 submittedValue.map((value,key) =>(
                                     <div key={key} className="list">
                                         <p>{value}</p>
                                         <button onClick={() => deleteItem(key)}>Delete</button>
                                     </div>
                                 ))
-                            )
+                            
                         }
                     </ul>
 
