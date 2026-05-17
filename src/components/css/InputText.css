@@ -27,9 +27,19 @@ body{
     gap: 30px;
 }
 
-.list button{       
+.list .delete{       
     background-color: red;
     color: white;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    padding: 5px 10px;
+    height: 30px;
+}
+
+.list .edit{
+    background-color: yellow;
+    color: black;
     cursor: pointer;
     border: none;
     border-radius: 5px;

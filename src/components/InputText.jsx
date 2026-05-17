@@ -5,6 +5,7 @@ function InputText(){
     const [values, setValues] = useState("")
     const [submittedValue, setSubmittedValue] = useState([])
     const [isLoaded, setLoaded] = useState(false)
+    const [verif,setverif] = useState(false)
 
     useEffect(() => {
         const penyimpanan = localStorage.getItem('submittedValue')
@@ -41,6 +42,21 @@ function InputText(){
         setSubmittedValue(nextValues)
     }
 
+    function editItem(){
+        if(verif == false){
+            setverif(true)
+
+        }else{
+            setverif(false)
+        }
+        return(
+            <>
+              <input type="text" placeholder="edit in here"/>
+              <p>hello</p>
+            </>
+        )
+    }
+
     function inputan(){
         
         return(
@@ -51,10 +67,11 @@ function InputText(){
                                 submittedValue.map((value,key) =>(
                                     <div key={key} className="list">
                                         <p>{value}</p>
-                                        <button onClick={() => deleteItem(key)}>Delete</button>
+                                        <button onClick={() => deleteItem(key)} className="delete">Delete</button>
+                                        <button onClick={() => editItem()} className="edit">Edit</button>
+                                        {verif ? <input type="text" placeholder="edit di sini"></input> : <p></p>}
                                     </div>
                                 ))
-                            
                         }
                     </ul>
 
